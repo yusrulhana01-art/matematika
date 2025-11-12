@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Matematika</title>
+<style>
+    body {
+        background-color: #87CEEB; /* Biru lembut */
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+        padding: 40px;
+    }
+
+    .container {
+        background-color: #ffc0cb; /* Merah muda */
+        border-radius: 20px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        display: inline-block;
+        padding: 30px 40px;
+        width: 400px;
+    }
+
+    h1 {
+        color: #d63384;
+    }
+
+    .soal {
+        margin-bottom: 20px;
+        font-size: 18px;
+        text-align: left;
+    }
+
+    input[type="number"] {
+        width: 100px;
+        height: 30px;
+        border-radius: 8px;
+        border: 2px solid #d63384;
+        padding: 5px;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .feedback {
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    button {
+        background-color: #d63384;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-size: 16px;
+        margin: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #b42a70;
+    }
+
+    .hasil {
+        margin-top: 20px;
+        font-size: 20px;
+        color: #333;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌸 Kuis Matematika 🌸</h1>
+    
+    <div class="soal">
+        <p>1. Tentukan nilai <b>n</b> dari 7n – 3 = 18 adalah:</p>
+        <input type="number" id="jawab1" placeholder="Jawabanmu">
+        <div id="feedback1" class="feedback"></div>
+    </div>
+
+    <div class="soal">
+        <p>2. Tentukan nilai <b>a</b> dari 3a + 7 = 31 – a adalah:</p>
+        <input type="number" id="jawab2" placeholder="Jawabanmu">
+        <div id="feedback2" class="feedback"></div>
+    </div>
+
+    <button onclick="periksaJawaban()">Hasil</button>
+    <button onclick="ulangi()">Ulangi</button>
+
+    <div class="hasil" id="nilai"></div>
+</div>
+
+<script>
+function periksaJawaban() {
+    let j1 = document.getElementById("jawab1").value;
+    let j2 = document.getElementById("jawab2").value;
+    let benar = 0;
+
+    // Soal pertama
+    if (j1 == 3) {
+        document.getElementById("feedback1").innerHTML = "✅ Keren, Jawaban Kamu benar!";
+        document.getElementById("feedback1").style.color = "green";
+        benar++;
+    } else {
+        document.getElementById("feedback1").innerHTML = "❌ Maaf, Jawaban kamu kurang benar. Ulangi lagi ya.";
+        document.getElementById("feedback1").style.color = "red";
+    }
+
+    // Soal kedua
+    if (j2 == 12) {
+        document.getElementById("feedback2").innerHTML = "✅ Keren, Jawaban Kamu benar!";
+        document.getElementById("feedback2").style.color = "green";
+        benar++;
+    } else {
+        document.getElementById("feedback2").innerHTML = "❌ Maaf, Jawaban kamu kurang benar. Ulangi lagi ya.";
+        document.getElementById("feedback2").style.color = "red";
+    }
+
+    // Nilai akhir
+    let nilai = 0;
+    if (benar == 2) nilai = 100;
+    else if (benar == 1) nilai = 50;
+    else nilai = 0;
+
+    document.getElementById("nilai").innerHTML = "🎯 Nilai Kamu: " + nilai;
+}
+
+function ulangi() {
+    document.getElementById("jawab1").value = "";
+    document.getElementById("jawab2").value = "";
+    document.getElementById("feedback1").innerHTML = "";
+    document.getElementById("feedback2").innerHTML = "";
+    document.getElementById("nilai").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
